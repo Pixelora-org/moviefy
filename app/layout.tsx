@@ -46,14 +46,8 @@ export const viewport: Viewport = {
   ],
 };
 
-const configuredClerkProxyUrl = process.env.NEXT_PUBLIC_CLERK_PROXY_URL?.trim();
-const vercelHostname =
-  process.env.VERCEL_ENV === "production"
-    ? process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
-    : process.env.VERCEL_URL;
 const clerkProxyUrl =
-  configuredClerkProxyUrl ||
-  (vercelHostname ? `https://${vercelHostname}/__clerk/` : undefined);
+  process.env.NEXT_PUBLIC_CLERK_PROXY_URL?.trim() || undefined;
 
 export default function RootLayout({
   children,
